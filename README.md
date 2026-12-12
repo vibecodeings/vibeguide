@@ -1,4 +1,7 @@
-# vibeguidepage
+# vibeguide (landing)
+
+Public repository `vibecodeings/vibeguide`, served at https://vibecodeings.github.io/vibeguide/ (local folder name
+`projects/vibeguidepage/`).
 
 Landing page of «Вайбкодинг с нуля», served by GitHub Pages from the repository root (`index.html`, `.nojekyll`).
 
