@@ -3,17 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Вайбкодинг с нуля — гайд на первый вечер</title>
-<meta name="description" content="Все рассказывают про вайбкодинг. Здесь — с чего начать тому, кто никогда этого не делал: какую нейросеть выбрать, как оплатить, как запустить, что установить, что сказать и как проверить.">
+<meta name="description" content="Гайд на первый вечер для тех, кто никогда не пробовал вайбкодинг: выбрать нейросеть, оплатить, установить и сделать первую страницу — по шагам.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Вайбкодинг с нуля — гайд на первый вечер">
 <meta property="og:description" content="Все рассказывают про вайбкодинг. Здесь — с чего начать тому, кто никогда этого не делал: шесть шагов, один вечер.">
 <meta property="og:image" content="https://vibecodeings.github.io/vibeguide/og.png">
 <meta property="og:url" content="https://vibecodeings.github.io/vibeguide/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Вайбкодинг с нуля">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vibecodeings.github.io/vibeguide/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f6f6f4">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Product", "name": "Вайбкодинг с нуля", "description": "Гайд на первый вечер для тех, кто никогда не пробовал вайбкодинг: выбрать нейросеть, оплатить, установить и сделать первую страницу — по шагам.", "image": "https://vibecodeings.github.io/vibeguide/og.png", "url": "https://vibecodeings.github.io/vibeguide/", "brand": {"@type": "Brand", "name": "Вайбкодинг с нуля"}, "offers": {"@type": "Offer", "price": "1490", "priceCurrency": "RUB", "availability": "https://schema.org/InStock", "url": "https://app.lava.top/products/94c98637-99e1-4f4a-9036-ab1681f33729"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Правда всё за один вечер?", "acceptedAnswer": {"@type": "Answer", "text": "Да: шесть шагов по порядку занимают примерно два часа. Гайд ведёт от выбора нейросети до проверки готовой страницы, и на каждом шаге понятно, что делать дальше. Застряли — покажите ошибку нейросети, папка гайда для этого."}}, {"@type": "Question", "name": "Я не программист. Это точно для меня?", "acceptedAnswer": {"@type": "Answer", "text": "Да, гайд написан для тех, кто ни разу не открывал терминал. Код пишет нейросеть, вы говорите, что должно получиться, и проверяете результат."}}, {"@type": "Question", "name": "У меня уже есть ChatGPT. Подойдёт?", "acceptedAnswer": {"@type": "Answer", "text": "Если тариф Plus или выше — да: Codex входит в подписку. На бесплатном ChatGPT и на Go только пробный доступ: его хватит познакомиться, но не на работу."}}, {"@type": "Question", "name": "У меня Windows", "acceptedAnswer": {"@type": "Answer", "text": "Подойдёт: гайд проходится на macOS, Windows и Linux."}}, {"@type": "Question", "name": "Почему не бесплатно, если в интернете всё есть?", "acceptedAnswer": {"@type": "Answer", "text": "В интернете есть ответы по отдельности и разной свежести. Здесь — один гайд по порядку, проверенный проходом, с расходами заранее и папкой, по которой нейросеть ведёт вас сама."}}, {"@type": "Question", "name": "А если не получится?", "acceptedAnswer": {"@type": "Answer", "text": "Папка для нейросети на этот случай: покажите ей ошибку, и она разберёт её по материалам гайда. Не помогла — напишите в бот поддержки @vibecodeingsbot."}}, {"@type": "Question", "name": "Что, если цены и правила сервисов изменятся?", "acceptedAnswer": {"@type": "Answer", "text": "Расходы и шаги сверены на дату выпуска. Об обновлениях сообщим в боте поддержки @vibecodeingsbot."}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -502,7 +508,6 @@ nav .btn{display:none}
 <div><span>Адрес сайта и сервер</span><b>потом</b></div>
 </div>
 <a class="btn" href="https://app.lava.top/products/94c98637-99e1-4f4a-9036-ab1681f33729">Получить гайд</a>
-<p class="fine" id="payNote" style="margin:12px 0 0">Оплата через lava.top: картой или СБП. Архив с гайдом — сразу после оплаты.</p>
 </div>
 </div>
 </div>
@@ -569,12 +574,26 @@ nav .btn{display:none}
 <footer>
 <div class="wrap">
 <a class="logo" href="#top">Вайбкодинг с нуля</a>
-<span>Черновик страницы, 12.12.2026</span>
+<span>Поддержка — <a href="https://t.me/vibecodeingsbot" style="color:inherit">@vibecodeingsbot</a> · © 2026</span>
 </div>
 </footer>
 
 <script>
 document.documentElement.classList.add('js');
+// analytics: Yandex Metrika (counter id below; 0 = off), goals and UTM passed on to lava.top
+const YM=0;
+const goal=(name,params)=>{try{if(YM&&window.ym)ym(YM,'reachGoal',name,params)}catch(e){}};
+if(YM){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+  ym(YM,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});}
+const utm=[...new URLSearchParams(location.search)].filter(([k])=>k.startsWith('utm_'));
+document.querySelectorAll('a[href*="lava.top"]').forEach((a,i)=>{
+  if(utm.length){const u=new URL(a.href);utm.forEach(([k,v])=>u.searchParams.set(k,v));a.href=u.toString();}
+  const place=a.closest('nav')?'nav':a.closest('.hero')?'hero':a.closest('.offer')?'price':a.closest('.final')?'final':'steps';
+  a.addEventListener('click',()=>goal('buy_click',{place}));
+});
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)goal('faq_open',{q:d.querySelector('summary').textContent})}));
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){goal(e.target.dataset.goal);seen.unobserve(e.target)}}),{threshold:.4});
+[['six','questions_seen'],['route','steps_seen'],['pick','choice_seen'],['cost','costs_seen'],['buy','price_seen']].forEach(([id,g])=>{const el=document.getElementById(id);if(el){el.dataset.goal=g;seen.observe(el)}});
 // reveal on scroll
 const items=document.querySelectorAll('section .eye, section h2, section .text, .qc, .num>div, .bars, .trio>div, .steps, .time, .stn, table, .tree, .mock, .ticks li, .tools span, .card, .offer, .rows li, details');
 items.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(el.matches('.qc,.num>div,.trio>div,.card,.tools span,.rows li,.ticks li')?([...el.parentNode.children].indexOf(el)*70):0)+'ms'});
