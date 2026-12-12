@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Вайбкодинг с нуля — гайд на первый вечер</title>
+<meta name="description" content="Все рассказывают про вайбкодинг. Здесь — с чего начать тому, кто никогда этого не делал: какую нейросеть выбрать, как оплатить, как запустить, что установить, что сказать и как проверить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm and exact, for someone who has never tried and is a little afraid to start
+   IDEA everyone shows the result, nobody shows the first hour: six questions are the route
+   LOOK one off-white ground, hairline dividers, small spaced capitals above titles, black pill buttons,
+        two columns per section: the claim on the left, the diagram on the right
+   TYPE Inter 500 for titles, Inter 400 for text */
+:root{--bg:#f6f6f4;--card:#fff;--ink:#141414;--mute:#6f6f6b;--line:#e2e2de;--soft:#ececea;--pale:#c9c9c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,18px)}
+section{padding-block:clamp(56px,7vw,104px)}
+section+section{border-top:1px solid var(--line)}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.1vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+h1 span{color:var(--mute)}
+h2{font-size:clamp(30px,3.4vw,44px);max-width:16ch}
+h3{font-size:18px;letter-spacing:-.01em;line-height:1.3}
+p{margin:0 0 12px;max-width:60ch}
+.eye{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.lead{color:var(--mute);margin-top:20px;max-width:44ch;font-size:17px}
+.text{color:var(--mute);margin-top:18px;max-width:42ch}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.fine{font-size:13px;color:var(--mute)}
+.draft{background:var(--ink);color:#fff;font-size:13px;padding:7px 18px;text-align:center}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:500 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn::after{content:"→";transition:transform .2s}
+.btn:hover::after{transform:translateX(3px)}
+.link{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.link i{width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal}
+.btn:focus-visible,.link:focus-visible,summary:focus-visible,nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cta{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:34px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{font-weight:600;letter-spacing:-.03em;font-size:19px;text-decoration:none;color:var(--ink);margin-right:auto}
+nav .links{display:flex;gap:26px}
+nav .links a{color:var(--ink);text-decoration:none;font-size:14px}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+/* hero */
+.hero{position:relative;padding-top:clamp(48px,6vw,88px)}
+.hero .split{align-items:center;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:0 4px 6px 0}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.term{font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:#151515;color:#e9e9e6;border-radius:12px;padding:14px;margin-top:10px}
+.term .y{color:#9a9a95}
+.term .ok{color:#b8e0b0}
+.mini-h{font-weight:500;font-size:17px;letter-spacing:-.02em;line-height:1.15}
+.mini-p{font-size:12px;color:var(--mute);margin:4px 0 10px}
+.mini-sum{background:var(--ink);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;margin-bottom:8px}
+.mini-sum b{display:block;font-size:16px;font-weight:500}
+.side{position:absolute;right:0;bottom:-6px;border-left:1px solid var(--line);padding-left:14px;font-size:11px;letter-spacing:.24em;line-height:2;color:var(--mute);text-transform:uppercase}
+.curve{position:absolute;pointer-events:none;stroke:var(--pale);fill:none;stroke-width:1}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;position:relative}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;box-shadow:0 20px 40px -30px rgba(0,0,0,.28)}
+.qc:nth-child(even){transform:translateY(22px)}
+.qq{font-weight:500;font-size:15px;letter-spacing:-.01em;margin-bottom:12px;display:flex;gap:8px;align-items:baseline}
+.qq small{font-size:11px;color:var(--mute);font-weight:400}
+.term.sm{font-size:11.5px;padding:10px 12px;margin-top:0}
+.prog{height:4px;border-radius:2px;background:#333;margin:7px 0}
+.prog i{display:block;width:100%;height:100%;border-radius:2px;background:#b8e0b0}
+.rcpt{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:8px}
+.rcpt b{font-weight:500;white-space:nowrap}
+.ok-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.ok-row i{width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center;flex:none}
+.acc{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.3}
+.acc small{color:var(--mute);font-size:12px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:500;flex:none}
+.dot{margin-left:auto;width:9px;height:9px;border-radius:50%;background:#5fb35a;box-shadow:0 0 0 4px #5fb35a22;flex:none}
+/* numbered grid */
+.num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.num div{display:grid;grid-template-columns:34px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line)}
+.num small{font-size:12px;color:var(--mute);padding-top:3px}
+.num b{font-weight:500;display:block}
+.num span{grid-column:2;font-size:14px;color:var(--mute);margin-top:4px;line-height:1.5}
+/* bars */
+.bars{display:grid;gap:12px}
+.bars h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mute);margin-bottom:10px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:14px;align-items:center;font-size:14px}
+.bar i{display:block;height:6px;border-radius:3px;background:var(--pale)}
+.bar.hot i{background:var(--ink)}
+.bar em{font-style:normal;font-size:12px;color:var(--mute);text-align:right}
+.split.end{align-items:end}
+.free-w{max-width:none;font-size:clamp(26px,2.5vw,34px)}
+.wide-r{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
+/* trio */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:56px}
+.trio div{position:relative}
+.trio div+div::before{content:"";position:absolute;left:-28px;top:0;bottom:0;width:1px;background:var(--line)}
+.trio svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px;display:block}
+.trio p{font-size:14px;color:var(--mute);margin:6px 0 0}
+/* overview line */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-top:8px}
+.steps::before{content:"";position:absolute;left:7px;right:7px;top:7px;height:1px;background:var(--pale)}
+.steps div{position:relative;padding-top:30px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.steps div::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;border:1px solid var(--ink);background:var(--bg)}
+.steps div:first-child::before{background:var(--ink)}
+.steps small{display:block;color:var(--mute);letter-spacing:.06em;margin-bottom:2px}
+.time{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:34px}
+.time div{border-top:2px solid var(--ink);padding-top:10px;font-size:13px}
+.time div+div{border-color:var(--pale)}
+.time span{display:block;color:var(--mute);font-size:12px}
+/* vertical timeline */
+.tl{list-style:none;margin:56px 0 0;padding:0}
+.stn{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);padding:28px 0;border-top:1px solid var(--line)}
+.stn:last-child{border-bottom:1px solid var(--line)}
+.stn .hd{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline}
+.stn .hd small{font-size:12px;color:var(--mute)}
+.stn .hd h3{font-size:26px;letter-spacing:-.03em;font-weight:500}
+.stn .hd em{grid-column:2;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.pf b{display:block;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.pf p{font-size:15px;margin:0}
+.pf div:last-child p{color:var(--ink)}
+.pf div:first-child p{color:var(--mute)}
+/* free answer: table + decision */
+.tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);border-radius:99px;padding:4px 12px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;font-size:13px;color:var(--mute)}
+thead th{font-size:16px;color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
+td:first-child,th:first-child{padding-left:0;color:var(--mute);width:30%}
+.tree{margin-top:40px;font-size:15px}
+.tree .q{display:inline-flex;border:1px solid var(--ink);border-radius:99px;padding:8px 18px;font-weight:500}
+.tree .br{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.tree .br div{border-top:1px solid var(--pale);padding-top:14px}
+.tree .br small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.tree .br b{font-weight:500;font-size:20px;letter-spacing:-.02em;display:block}
+.tree .br span{color:var(--mute);font-size:14px}
+/* costs */
+.cost td:last-child{text-align:right;white-space:nowrap;color:var(--ink)}
+.cost th:last-child{text-align:right}
+.when{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:2px 9px;background:var(--ink);color:#fff;white-space:nowrap}
+.when.later{background:transparent;color:var(--mute);border:1px solid var(--line)}
+/* check */
+.mock{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -32px rgba(0,0,0,.28);margin-bottom:30px}
+.bar-top{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bar-top i{width:9px;height:9px;border-radius:50%;background:var(--soft)}
+.bar-top span{margin-left:10px;font-size:12px;color:var(--mute);background:var(--bg);border-radius:6px;padding:2px 10px}
+.page{padding:24px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 10px}
+.calc div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.calc small{display:block;font-size:11px;color:var(--mute)}
+.calc b{font-size:15px;font-weight:500;white-space:nowrap}
+.calc .sum{background:var(--ink);color:#fff}.calc .sum small{color:#bbb}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form span{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mute)}
+.form em{grid-column:1/-1;font-style:normal;text-align:center;background:var(--ink);color:#fff;border-radius:99px;padding:9px;font-size:13px}
+.toast{position:absolute;left:28px;right:-14px;bottom:-26px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 12px 28px -16px rgba(0,0,0,.35)}
+.ticks{list-style:none;padding:0;margin:22px 0 0;counter-reset:t}
+.ticks li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line);counter-increment:t}
+.ticks li::before{content:"0" counter(t);font-size:12px;color:var(--mute);padding-top:2px}
+/* tools row */
+.tools{display:flex;flex-wrap:wrap;align-items:center;row-gap:12px}
+.tools span{padding:6px 20px;border-left:1px solid var(--line);font-size:15px}
+.tools span:first-child{border-left:0;padding-left:0}
+/* inside + offer */
+.inside{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:40px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card small{display:block;font-size:12px;color:var(--mute);margin-bottom:26px}
+.card p{font-size:14px;color:var(--mute);margin:8px 0 0}
+.card .soon{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px;font-weight:400;white-space:nowrap}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;position:sticky;top:92px}
+.price{font-size:54px;font-weight:500;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.price small{font-size:15px;letter-spacing:0;color:var(--mute);margin-left:10px}
+.costs{margin:22px 0;border-top:1px solid var(--line)}
+.costs div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.costs b{font-weight:500;white-space:nowrap;text-align:right}
+.offer .btn{width:100%;justify-content:center;min-height:54px;font-size:16px}
+/* lists */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}
+.rows{list-style:none;padding:0;margin:26px 0 0}
+.rows li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.rows li b{color:var(--ink);font-weight:500}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute);font-weight:400}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;color:var(--mute)}
+/* final */
+.final{position:relative;overflow:hidden}
+.final .split{align-items:center;grid-template-columns:minmax(0,.3fr) minmax(0,1.7fr)}
+.final .side{position:static;align-self:end;justify-self:start}
+/* motion: hover and press on everything clickable, reveal on scroll, animated dropdowns */
+.btn{transition:background .2s,transform .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.98);box-shadow:none}
+nav .links a{transition:color .2s}
+.qc,.card,.offer,.mock{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.qc:hover,.card:hover{transform:translateY(-4px);box-shadow:0 28px 50px -30px rgba(0,0,0,.35);border-color:var(--pale)}
+.qc:nth-child(even):hover{transform:translateY(18px)}
+.num div,.rows li,.ticks li,.stn{transition:background .2s}
+.num div:hover,.stn:hover{background:linear-gradient(90deg,transparent,var(--soft) 30%,var(--soft) 70%,transparent)}
+.bar i{transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.trio svg{transition:transform .3s}
+.trio div:hover svg{transform:rotate(-8deg) scale(1.1)}
+summary{transition:color .2s}
+summary:hover{color:var(--mute)}
+summary::after{transition:transform .3s}
+details[open] summary::after{content:"+";transform:rotate(45deg)}
+details .ans{overflow:hidden}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .bars:not(.in) .bar i{transform:scaleX(0)}
+.js .prog i{animation:fill 2.4s ease-in-out infinite}
+@keyframes fill{0%{width:0}60%,100%{width:100%}}
+.dot{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #5fb35a11}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .bars .bar i{transform:none}}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .logo{font-size:17px;margin:0}
+@media(max-width:980px){
+nav .links{display:none}
+.split,.stn,.inside,.two,.hero .split,.wide-r,.final .split{grid-template-columns:minmax(0,1fr)}
+.stn{gap:18px}
+.qs{max-width:620px}
+.offer{position:static}
+.hero .side,.final .side{display:none!important}
+}
+@media(max-width:640px){
+.num,.pf,.cards,.trio{grid-template-columns:minmax(0,1fr)}
+.pf{gap:16px}
+.trio{row-gap:28px}
+.trio div+div::before{left:0;right:0;top:-14px;bottom:auto;width:auto;height:1px}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}
+.steps::before{display:none}
+.qc:nth-child(even){transform:none}
+.bar{grid-template-columns:7.5em minmax(0,1fr) 2.6em}
+.tree .br{grid-template-columns:minmax(0,1fr)}
+.tools span{padding:6px 14px}
+th,td{padding:12px 6px}
+.cost td:nth-child(2){display:none}.cost th:nth-child(2){display:none}
+nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+<div class="draft">Черновик 12.12 · не решены: возврат, обновления · оплата не подключена</div>
+
+<nav>
+<div class="wrap">
+<a class="logo" href="#top">Вайбкодинг с нуля</a>
+<div class="links"><a href="#six">Вопросы</a><a href="#route">Шаги</a><a href="#pick">Выбор</a><a href="#cost">Расходы</a><a href="#buy">Что внутри</a></div>
+<a class="btn" href="#buy">Получить гайд</a>
+</div>
+</nav>
+
+<!-- 1. First screen -->
+<section class="hero" id="top">
+<div class="wrap split">
+<div>
+<div class="eye">Гайд на первый вечер</div>
+<h1>Все рассказывают<br>про вайбкодинг.<br><span>Никто не рассказывает,<br>с чего начать.</span></h1>
+<p class="lead">Гайд для того, кто никогда этого не делал. В первый же вечер, шаг за шагом: выбрать нейросеть, оплатить, запустить, установить, сказать, что нужно, — и проверить своими руками первую работающую страницу.</p>
+<div class="cta"><a class="btn" href="#buy">Получить гайд</a><span class="fine">первый вечер — по шагам</span></div>
+</div>
+<div class="qs" aria-label="Шесть вопросов и примеры ответов">
+<div class="qc"><div class="qq"><small>01</small>Какую нейронку выбрать?</div>
+<span class="chip on">Claude</span><span class="chip">Codex</span>
+<div class="fine" style="margin-top:4px">от 20 $ в месяц</div></div>
+<div class="qc"><div class="qq"><small>02</small>Как оплатить?</div>
+<div class="rcpt"><span>Подписка Pro</span><b>20 $ / мес</b></div>
+<div class="ok-row"><i>✓</i>Оплачено</div></div>
+<div class="qc"><div class="qq"><small>03</small>Как запустить?</div>
+<div class="acc"><span class="av">А</span><span>Аккаунт<br><small>Pro активен</small></span><em class="dot"></em></div></div>
+<div class="qc"><div class="qq"><small>04</small>Что установить?</div>
+<div class="term sm"><span class="y">$</span> установка<div class="prog"><i></i></div><span class="ok">✓ готово</span></div></div>
+<div class="qc"><div class="qq"><small>05</small>Что ей сказать?</div>
+<div class="term sm"><span class="y">&gt;</span> Сделай страницу для моего дела: калькулятор цены и форма заявки</div></div>
+<div class="qc"><div class="qq"><small>06</small>Как проверить?</div>
+<div class="mini-sum">Примерно<b>274 000 ₽</b></div>
+<div class="ok-row"><i>✓</i>Заявка пришла в Telegram</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 2. Recognition -->
+<section id="six">
+<div class="wrap split">
+<div>
+<div class="eye">Шесть вопросов</div>
+<h2>На эти вопросы обычно не отвечают.</h2>
+<p class="text">Если хоть один из них ваш, дальше всё по порядку: каждый вопрос — шаг гайда, и все шесть проходятся в первый же вечер.</p>
+</div>
+<div class="num">
+<div><small>01</small><b>Какую нейронку выбрать</b><span>Claude, ChatGPT, Codex, Cursor — и все называют себя лучшими.</span></div>
+<div><small>02</small><b>Как оплатить</b><span>От 20 $ в месяц, а российскую карту не принимают.</span></div>
+<div><small>03</small><b>Как запустить</b><span>Чтобы работало каждый день, а аккаунт не пропал.</span></div>
+<div><small>04</small><b>Что установить</b><span>Что нужно на самом деле, а что можно пропустить.</span></div>
+<div><small>05</small><b>Что ей сказать</b><span>Какой первый запрос даёт результат, а какой — кашу.</span></div>
+<div><small>06</small><b>Как проверить</b><span>Нейросеть пишет «готово». Правда ли это работает.</span></div>
+</div>
+</div>
+</section>
+
+<!-- 3. Why people stop -->
+<section>
+<div class="wrap split end">
+<div>
+<div class="eye">Первый час</div>
+<h2 class="free-w">Показывают результат.<br>Первый час пропускают.</h2>
+<p class="text">Везде показывают, как нейросеть за минуту делает сайт. Но до этой минуты у того, кто показывает, уже выбран инструмент, оплачена подписка, всё установлено, и он знает, что написать.</p>
+<p class="text" style="margin-bottom:0">Новичок проходит этот час сам и бросает обычно не на сложном, а в самом начале.</p>
+</div>
+<div class="bars">
+<h3>Где обычно застревают те, кто пишет с вопросами</h3>
+<div class="bar hot"><span>Выбор</span><i style="width:55%"></i><em>01</em></div>
+<div class="bar hot"><span>Оплата</span><i style="width:100%"></i><em>02</em></div>
+<div class="bar hot"><span>Запуск</span><i style="width:80%"></i><em>03</em></div>
+<div class="bar"><span>Установка</span><i style="width:65%"></i><em>04</em></div>
+<div class="bar"><span>Первый запрос</span><i style="width:50%"></i><em>05</em></div>
+<div class="bar"><span>Проверка</span><i style="width:30%"></i><em>06</em></div>
+</div>
+</div>
+</section>
+
+<!-- 4. Principles -->
+<section>
+<div class="wrap split wide-r">
+<div>
+<div class="eye">Как устроен гайд</div>
+<h2>Просто.<br>По-русски.<br>Проверено.</h2>
+</div>
+<div class="trio">
+<div><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><h3>Без программирования</h3><p>Код пишет нейросеть, вы говорите, что должно получиться.</p></div>
+<div><svg viewBox="0 0 24 24"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg><h3>По-русски</h3><p>Английский не нужен ни в запросах, ни в материалах.</p></div>
+<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg><h3>Проверено проходом</h3><p>Каждый шаг пройден, снимки экрана настоящие.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 5. The route -->
+<section id="route">
+<div class="wrap">
+<div class="split">
+<div>
+<div class="eye">Первый вечер</div>
+<h2>Шесть шагов за один вечер.</h2>
+<p class="text">По порядку, без пропусков. У каждого шага: в чём сложность, как её снимает гайд и сколько примерно уйдёт времени.</p>
+</div>
+<div>
+<div class="steps">
+<div><small>01</small>Выбрать</div><div><small>02</small>Оплатить</div><div><small>03</small>Запустить</div><div><small>04</small>Установить</div><div><small>05</small>Сказать</div><div><small>06</small>Проверить</div>
+</div>
+<div class="time">
+<div>Около часа<span>шаги 01–04: выбрать, оплатить, запустить, установить</span></div>
+<div>Остаток вечера<span>шаги 05–06: первая страница и проверка</span></div>
+</div>
+</div>
+</div>
+<ol class="tl">
+<li class="stn"><div class="hd"><small>01</small><h3>Выбрать</h3><em>шаг 1 · ≈ 10 минут</em></div><div class="pf"><div><b>В чём сложность</b><p>Claude, ChatGPT, Codex, Cursor — у каждого свои тарифы, и все называют себя лучшими. Легко оплатить не то или застрять в сравнениях.</p></div><div><b>Как решает гайд</b><p>Короткое правило выбора по тому, что у вас уже есть, и чем инструменты на деле отличаются для новичка.</p></div></div></li>
+<li class="stn"><div class="hd"><small>02</small><h3>Оплатить</h3><em>шаг 2 · ≈ 20 минут</em></div><div class="pf"><div><b>В чём сложность</b><p>Подписка — от 20 долларов в месяц, российскую карту не принимают. Здесь сдаётся большинство, ещё до первого сообщения.</p></div><div><b>Как решает гайд</b><p>Способы оплаты по шагам и все расходы заранее: что нужно сейчас, что потом и что не нужно вовсе.</p></div></div></li>
+<li class="stn"><div class="hd"><small>03</small><h3>Запустить</h3><em>шаг 3 · ≈ 15 минут</em></div><div class="pf"><div><b>В чём сложность</b><p>Аккаунт создан, но работает с перебоями, а может пропасть вместе с оплаченной подпиской.</p></div><div><b>Как решает гайд</b><p>Как зарегистрироваться и подключиться так, чтобы всё стабильно работало каждый день, и чего не делать, чтобы не потерять аккаунт.</p></div></div></li>
+<li class="stn"><div class="hd"><small>04</small><h3>Установить</h3><em>шаг 4 · ≈ 20 минут</em></div><div class="pf"><div><b>В чём сложность</b><p>Терминал, редактор, программа нейросети, непонятные ошибки при установке. Половина советов в интернете устарела.</p></div><div><b>Как решает гайд</b><p>Только то, что действительно нужно, по шагам для macOS, Windows и Linux. Около часа, один раз.</p></div></div></li>
+<li class="stn"><div class="hd"><small>05</small><h3>Сказать</h3><em>шаг 5 · ≈ 40 минут</em></div><div class="pf"><div><b>В чём сложность</b><p>Пустое окно и мигающий курсор. Расплывчатый первый запрос даёт кашу, и кажется, что нейросеть не умеет.</p></div><div><b>Как решает гайд</b><p>Первые запросы, после которых есть результат, и как объяснять задачу своими словами, без технических слов.</p></div></div></li>
+<li class="stn"><div class="hd"><small>06</small><h3>Проверить</h3><em>шаг 6 · ≈ 15 минут</em></div><div class="pf"><div><b>В чём сложность</b><p>Нейросеть пишет «готово», но непонятно, работает ли это на самом деле или только выглядит так.</p></div><div><b>Как решает гайд</b><p>Простой список проверки своими руками и что делать, если что-то не так: показать ошибку нейросети по материалам гайда.</p></div></div></li>
+<li class="stn"><div class="hd"><small>✓</small><h3>Конец первого вечера</h3><em>работающая страница</em></div><div class="pf"><div><p>Страница о своём деле с калькулятором и формой заявки работает у вас на ноутбуке.</p></div><div><p style="color:var(--mute)">Показать её людям — адрес сайта, сервер, готовые решения — потом, когда будете готовы.</p></div></div></li>
+</ol>
+<div class="cta"><a class="btn" href="#buy">Получить гайд</a><span class="fine">990 ₽ один раз · первый вечер — по шагам</span></div>
+</div>
+</section>
+
+<!-- 6. One answer for free -->
+<section id="pick">
+<div class="wrap split">
+<div>
+<div class="eye">Ответ на первый вопрос</div>
+<h2>Какую нейронку выбрать: Claude или Codex.</h2>
+<p class="text">Оба делают одно: вы пишете по-русски, что должно получиться, нейросеть делает. Гайд проходится на любой из них.</p>
+<div class="tree" aria-label="Схема выбора">
+<div class="q">ChatGPT Plus уже оплачен?</div>
+<div class="br">
+<div><small>Да</small><b>Codex</b><span>вторая подписка не нужна</span></div>
+<div><small>Нет</small><b>Claude Code</b><span>на нём гайд показан целиком</span></div>
+</div>
+</div>
+</div>
+<div>
+<table>
+<thead><tr><th></th><th>Claude Code</th><th>Codex</th></tr></thead>
+<tbody>
+<tr><td>Чей</td><td>Anthropic</td><td>OpenAI, создатели ChatGPT</td></tr>
+<tr><td>Подписка</td><td>Claude Pro, от 20 $ в месяц</td><td>входит в ChatGPT Plus от 20 $, Pro и Business</td></tr>
+<tr><td>Бесплатно</td><td>—</td><td>пробный доступ на бесплатном ChatGPT и Go</td></tr>
+<tr><td>Вход</td><td>отдельная учётная запись</td><td>та же, что в ChatGPT</td></tr>
+<tr><td>В гайде</td><td>показан весь гайд</td><td>гайд проходится так же</td></tr>
+</tbody>
+</table>
+<p class="fine" style="margin-top:16px">Остальные пять шагов — в гайде, тем же языком.</p>
+</div>
+</div>
+</section>
+
+<!-- 7. Costs -->
+<section id="cost">
+<div class="wrap split">
+<div>
+<div class="eye">Расходы заранее</div>
+<h2>Сколько это стоит на самом деле.</h2>
+<p class="text">Все траты названы до первого шага. Для первого вечера нужны только гайд и подписка.</p>
+</div>
+<table class="cost">
+<thead><tr><th>Что</th><th>Когда</th><th>Сколько</th></tr></thead>
+<tbody>
+<tr><td>Этот гайд</td><td><span class="when">сейчас</span></td><td>990 ₽ один раз</td></tr>
+<tr><td>Подписка Claude или ChatGPT</td><td><span class="when">с первого дня</span></td><td>от 20 $ в месяц</td></tr>
+<tr><td>Программы для работы</td><td><span class="when">с первого дня</span></td><td>бесплатно</td></tr>
+<tr><td>Свой адрес сайта</td><td><span class="when later">когда покажете людям</span></td><td>в гайде, с ценами</td></tr>
+<tr><td>Сервер, чтобы всё работало круглые сутки</td><td><span class="when later">когда покажете людям</span></td><td>в гайде, с ценами</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- 8. How to check -->
+<section>
+<div class="wrap split">
+<div class="mock" aria-label="Пример первой страницы">
+<div class="bar-top"><i></i><i></i><i></i><span>localhost</span></div>
+<div class="page">
+<div class="mini-h" style="font-size:22px">Ремонт ванных под ключ</div>
+<div class="mini-p" style="font-size:13px">Посчитайте цену за минуту</div>
+<div class="calc"><div><small>Площадь</small><b>6 м²</b></div><div><small>Плитка</small><b>средняя</b></div><div class="sum"><small>Примерно</small><b>274 000 ₽</b></div></div>
+<div class="form"><span>Имя</span><span>Телефон</span><em>Оставить заявку</em></div>
+</div>
+<div class="toast"><b>Telegram</b> · Новая заявка с сайта: Марина, 6 м², 274 000 ₽</div>
+</div>
+<div>
+<div class="eye">Последний вопрос</div>
+<h2>Как проверить, что получилось.</h2>
+<p class="text">Первая вещь — страница о своём деле с калькулятором и формой заявки. Готово, когда вы сами, без нейросети:</p>
+<ul class="ticks">
+<li>открыли страницу на ноутбуке и на телефоне;</li>
+<li>посчитали цену в калькуляторе;</li>
+<li>отправили заявку себе и получили её в Telegram.</li>
+</ul>
+<p class="fine" style="margin-top:14px">Страница на схеме — пример.</p>
+</div>
+</div>
+</section>
+
+<!-- 9. Tools -->
+<section>
+<div class="wrap split" style="align-items:center">
+<div>
+<div class="eye">С чем вы будете работать</div>
+<h2>Обычные инструменты.</h2>
+</div>
+<div class="tools"><span>Claude Code</span><span>Codex</span><span>Терминал</span><span>Браузер</span><span>Telegram</span></div>
+</div>
+</section>
+
+<!-- 10. Inside + price -->
+<section id="buy">
+<div class="wrap">
+<div class="eye">Что внутри</div>
+<h2>Всё для первого вечера.</h2>
+<div class="inside">
+<div class="cards">
+<div class="card"><small>01</small><h3>Гайд в PDF</h3><p>Шесть шагов первого вечера. Снимки экрана с настоящего прохода.</p></div>
+<div class="card"><small>02</small><h3>Папка для нейросети</h3><p>Материалы файлами: нейросеть сама подсказывает следующий шаг и разбирает ошибку.</p></div>
+<div class="card"><small>03</small><h3>Расходы заранее</h3><p>Что сколько стоит и когда каждое на самом деле понадобится.</p></div>
+<div class="card"><small>04</small><h3>Готовые решения<span class="soon">после выхода</span></h3><p>Шаблоны и движок для своего сайта — взять и переделать под себя.</p></div>
+</div>
+<div class="offer">
+<div class="price">990 ₽<small>один раз</small></div>
+<div class="costs">
+<div><span>Гайд</span><b>990 ₽</b></div>
+<div><span>Подписка Claude или ChatGPT</span><b>от 20 $ / мес</b></div>
+<div><span>Адрес сайта и сервер</span><b>потом</b></div>
+</div>
+<button class="btn" type="button" id="pay">Получить гайд</button>
+<p class="fine" id="payNote" style="margin:12px 0 0">Оплата через lava.top. Файлы приходят на почту сразу после оплаты.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11. Not / need -->
+<section>
+<div class="wrap two">
+<div>
+<div class="eye">Честно</div>
+<h2>Чего здесь нет.</h2>
+<ul class="rows">
+<li><b>Обещаний дохода.</b></li>
+<li><b>Программирования:</b> гайд о том, как обходиться без него.</li>
+<li><b>Работы с телефона:</b> нужен обычный ноутбук.</li>
+<li><b>Приложений с оплатой и чужими данными за вечер:</b> гайд говорит, когда звать человека.</li>
+</ul>
+</div>
+<div>
+<div class="eye">Заранее</div>
+<h2>Что понадобится.</h2>
+<ul class="rows">
+<li><b>Ноутбук</b> на macOS, Windows или Linux. Мощность не важна: нейросеть работает на своих серверах.</li>
+<li><b>Один вечер:</b> около часа на оплату и установку, остальное — на первую страницу и проверку.</li>
+<li><b>Английский не нужен:</b> с нейросетью говорят по-русски.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- 12. Objections -->
+<section>
+<div class="wrap split">
+<div>
+<div class="eye">Вопросы</div>
+<h2>Что обычно спрашивают.</h2>
+</div>
+<div>
+<details><summary>Правда всё за один вечер?</summary><div class="ans"><p>Да: шесть шагов по порядку занимают примерно два часа. Гайд ведёт от выбора нейросети до проверки готовой страницы, и на каждом шаге понятно, что делать дальше. Застряли — покажите ошибку нейросети, папка гайда для этого.</p></div></details>
+<details><summary>Я не программист. Это точно для меня?</summary><div class="ans"><p>Да, гайд написан для тех, кто ни разу не открывал терминал. Код пишет нейросеть, вы говорите, что должно получиться, и проверяете результат.</p></div></details>
+<details><summary>У меня уже есть ChatGPT. Подойдёт?</summary><div class="ans"><p>Если тариф Plus или выше — да: Codex входит в подписку. На бесплатном ChatGPT и на Go только пробный доступ: его хватит познакомиться, но не на работу.</p></div></details>
+<details><summary>У меня Windows</summary><div class="ans"><p>Подойдёт: гайд проходится на macOS, Windows и Linux.</p></div></details>
+<details><summary>Почему не бесплатно, если в интернете всё есть?</summary><div class="ans"><p>В интернете есть ответы по отдельности и разной свежести. Здесь — один гайд по порядку, проверенный проходом, с расходами заранее и папкой, по которой нейросеть ведёт вас сама.</p></div></details>
+<details><summary>А если не получится?</summary><div class="ans"><p>Папка для нейросети на этот случай: покажите ей ошибку, и она разберёт её по материалам гайда. Условия возврата — <i>в черновике не решены</i>.</p></div></details>
+<details><summary>Что, если цены и правила сервисов изменятся?</summary><div class="ans"><p>Расходы и шаги сверены на дату выпуска. Как получать обновления — <i>в черновике не решено</i>.</p></div></details>
+</div>
+</div>
+</section>
+
+<!-- 13. Final -->
+<section class="final">
+<svg class="curve" viewBox="0 0 400 200" style="left:-40px;top:20px;width:420px;height:210px"><path d="M0 190 C 90 40, 200 20, 300 110"/><circle cx="300" cy="110" r="5" fill="#141414" stroke="none"/></svg>
+<div class="wrap split">
+<div class="side">Выбрать<br>Сказать<br>Проверить</div>
+<div>
+<div class="eye">Первый вечер</div>
+<h2 style="max-width:none">Что получится, покажут везде.<br>Здесь — с чего начать.</h2>
+<p class="text">Шесть вопросов, шесть шагов, один вечер — и первая работающая страница.</p>
+<div class="cta"><a class="btn" href="#buy">Получить гайд за 990 ₽</a></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<a class="logo" href="#top">Вайбкодинг с нуля</a>
+<span>Черновик страницы, 12.12.2026</span>
+</div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('pay').addEventListener('click',()=>{document.getElementById('payNote').textContent='Черновик: оплата ещё не подключена.'});
+// reveal on scroll
+const items=document.querySelectorAll('section .eye, section h2, section .text, .qc, .num>div, .bars, .trio>div, .steps, .time, .stn, table, .tree, .mock, .ticks li, .tools span, .card, .offer, .rows li, details');
+items.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(el.matches('.qc,.num>div,.trio>div,.card,.tools span,.rows li,.ticks li')?([...el.parentNode.children].indexOf(el)*70):0)+'ms'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+items.forEach(el=>io.observe(el));
+// animated dropdowns
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('details').forEach(d=>{
+  const sum=d.querySelector('summary'),ans=d.querySelector('.ans');
+  sum.addEventListener('click',e=>{
+    if(still)return; e.preventDefault();
+    if(d.open){const h=ans.offsetHeight;ans.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:250,easing:'ease'}).onfinish=()=>d.open=false;}
+    else{d.open=true;const h=ans.offsetHeight;ans.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'});}
+  });
+});
+</script>
+</body>
+</html>
