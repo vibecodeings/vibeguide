@@ -79,6 +79,12 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .acc small{color:var(--mute);font-size:12px}
 .av{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:500;flex:none}
 .dot{margin-left:auto;width:9px;height:9px;border-radius:50%;background:#5fb35a;box-shadow:0 0 0 4px #5fb35a22;flex:none}
+.win{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.wbar{display:flex;align-items:center;gap:4px;padding:5px 8px;border-bottom:1px solid var(--line)}
+.wbar i{width:6px;height:6px;border-radius:50%;background:var(--soft)}
+.wbar span{margin-left:6px;font-size:10px;color:var(--mute);background:var(--bg);border-radius:4px;padding:0 6px}
+.wpage{padding:8px 10px;display:grid;gap:5px}
+.sk{height:6px;border-radius:3px;background:var(--soft)}
 /* numbered grid */
 .num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
 .num div{display:grid;grid-template-columns:34px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line)}
@@ -285,8 +291,8 @@ nav .btn{display:none}
 <div class="qc"><div class="qq"><small>05</small>Что ей сказать?</div>
 <div class="term sm"><span class="y">&gt;</span> Сделай страницу для моего дела: калькулятор цены и форма заявки</div></div>
 <div class="qc"><div class="qq"><small>06</small>Как проверить?</div>
-<div class="mini-sum">Примерно<b>274 000 ₽</b></div>
-<div class="ok-row"><i>✓</i>Заявка пришла в Telegram</div></div>
+<div class="win"><div class="wbar"><i></i><i></i><i></i><span>ваш сайт</span></div><div class="wpage"><div class="sk" style="width:70%;height:8px;background:var(--ink)"></div><div class="sk" style="width:90%"></div></div></div>
+<div class="ok-row"><i>✓</i>Работает</div></div>
 </div>
 </div>
 </div>
